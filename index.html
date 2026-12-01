@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BetaLab Case Study · Sonia Yin</title>
+<meta name="description" content="Sonia Yin's case study for BetaLab, a climbing app that connects beta videos, the real wall and your own progress.">
+<meta property="og:title" content="BetaLab Case Study · Sonia Yin">
+<meta property="og:description" content="Beta that fits you: how I designed the loop between watching, climbing and recording.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23285C91'/%3E%3Cpath d='M7 18c0-7 12-9 17-4 3 4-5 9-11 8-4 0-6-1-6-4z' fill='%23D66A25'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday portfolio, few words, the screens and the climber tell it
+   IDEA one bouldering problem: the climber's loop through the app is the route, each screen is a hold
+   PICTURE three phone screens pinned to a wall as holds, an orange route joining them, a cartoon climber moving along it
+   COLOUR BetaLab blue #285C91 field, white ground, charcoal ink #20384F, orange #D66A25 route
+   TYPE Archivo 800 + Inter
+   LAYOUT title across the blue band, the loop picture full width beneath; then chapters, text left and two screens right; phone stacks */
+:root{color-scheme:light dark;--bg:#fff;--ink:#20384F;--soft:#5b6f82;--wall:#285C91;--orange:#D66A25;--sky:#E1EFFC;--line:#d9e4ef;--hold:#c9d3dd;--card:#F5F8FC;--skin:#f0c49c;--noteink:#9a4c12;--notebg:#fff3df;--hl:#F7C6D2}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1a26;--ink:#e6edf4;--soft:#9fb2c4;--wall:#1c4a78;--sky:#16293c;--line:#24394e;--hold:#5d7083;--card:#132332;--noteink:#f6cfa0;--notebg:#3a2a16;--hl:#7a3550}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.06;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,5vw,56px);font-weight:800}
+h2{font-size:clamp(28px,3.2vw,38px);font-weight:800}
+h3{font-size:22px;font-weight:600;margin-bottom:8px}
+p{margin:0;max-width:52ch}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(32px,4.5vw,64px) max(5vw,16px)}
+.hero{background:var(--wall);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:center}
+.top p{color:#e1effc;font-size:19px;margin-top:14px}
+.meta{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;font-size:15px}
+.meta b{display:block;font-size:13px;font-weight:600;color:#b9d4ef}
+.loop{position:relative;aspect-ratio:1000/470;max-height:470px;margin:26px auto 8px;background:var(--wall);border-radius:28px;overflow:hidden}
+.loop svg{position:absolute;inset:0;width:100%;height:100%}
+.intro{color:var(--soft);margin-top:8px}
+.chapter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(32px,4vw,56px) 0;border-top:1px solid var(--line)}
+.chapter:first-of-type{border-top:0}
+.step{display:flex;gap:16px;align-items:flex-start}
+.toon{flex:none;width:112px;height:112px;border-radius:50%;background:var(--sky);overflow:hidden}
+.toon svg{width:100%;height:100%;display:block}
+.tag{font-size:14px;font-weight:600;color:var(--orange);margin-bottom:6px}
+.made{font-size:15px;color:var(--soft);margin-top:12px}
+.pair{max-width:470px;justify-self:end;width:100%;display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:center;gap:6px}
+.pair figure,.duo figure{margin:0}
+.pair img,.duo img{border-radius:18px;border:1px solid var(--line);box-shadow:0 8px 20px rgba(32,56,79,.13)}
+.pair svg{width:44px;height:44px}
+figcaption{font-size:14px;color:var(--soft);margin-top:8px;text-align:center}
+.duo{max-width:470px;justify-self:end;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.duo img{aspect-ratio:3/4;object-fit:cover;object-position:top}
+.duo .b img{object-position:bottom}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.card{background:var(--bg);border-radius:16px;padding:20px}
+.card p{font-size:15.5px;color:var(--soft)}
+.card h3{font-size:19px}
+.note{margin-top:10px;font-size:14px;color:var(--noteink);background:var(--notebg);border:1px dashed currentColor;border-radius:10px;padding:8px 10px}
+.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.learn div{border-top:3px dotted var(--hold);padding-top:14px}
+.learn b{display:block;font-family:Archivo,sans-serif;font-size:19px;margin-bottom:4px}
+.learn span{font-size:15.5px;color:var(--soft)}
+.alt{background:var(--card)}
+footer{background:var(--wall);color:#e1effc;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between}
+@media(max-width:820px){.top,.chapter{grid-template-columns:minmax(0,1fr)}.cards,.learn{grid-template-columns:minmax(0,1fr)}.pair,.duo{justify-self:center}}
+@media(max-width:480px){.meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.toon{width:84px;height:84px}.pair{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr)}.pair svg{width:30px}}
+
+.bob{animation:bob 2.6s ease-in-out infinite}
+.tail{animation:sway 1.9s ease-in-out infinite}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+.puff{transform-box:fill-box;transform-origin:center;animation:puff 2.8s ease-out infinite;opacity:0}
+.q{transform-box:fill-box;transform-origin:center bottom;animation:hop 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2px)}}
+@keyframes sway{50%{transform:rotate(9deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes puff{0%{opacity:.9;transform:scale(.4)}70%{opacity:0;transform:scale(1.8)}100%{opacity:0}}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(6deg)}}
+.problem{background:var(--sky)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.scene{background:var(--bg);border-radius:28px;aspect-ratio:5/4;overflow:hidden}
+.scene svg{width:100%;height:100%;display:block}
+.problem p{max-width:62ch}
+.big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
+.big span{background:linear-gradient(transparent 62%,var(--hl) 62%)}
+.pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.pain{display:grid;grid-template-columns:52px minmax(0,1fr);align-content:start;gap:14px;align-items:center;background:var(--bg);border-radius:18px;padding:14px 16px;transition:transform .25s}
+.pain:hover,.card:hover{transform:translateY(-3px) rotate(-.6deg)}
+.pain svg{width:52px;height:52px}
+.pain b{display:block;font-size:17px}
+.pain span{font-size:15px;color:var(--soft)}
+.pain i{display:block;margin-top:6px;font-style:normal;color:var(--orange);font-weight:600;font-size:13.5px}
+.card{transition:transform .25s}
+@media(max-width:820px){.pains{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.bob,.tail,.eye,.puff,.q{animation:none}.puff{opacity:0}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>BetaLab: beta that fits you</h1>
+        <p>A climbing app that connects short beta videos, the real wall and your own progress. I designed how a climber moves between them.</p>
+        <div class="meta">
+          <div><b>My role</b>Community, routes and calendar</div>
+          <div><b>Team</b>3 people</div>
+          <div><b>When</b>Fall 2026</div>
+        </div>
+      </div>
+      <div class="scene" id="scene" aria-label="A girl at the bottom of a climbing wall looks up at a hold she can't reach, wondering how the taller climber in a video did it."></div>
+    </div>
+  </div>
+</header>
+
+<section class="band problem" id="problem">
+  <div class="wrap">
+    <div>
+      <div class="tag">The problem · from our climber interviews</div>
+      <p class="big">"Other people's beta <span>doesn't fit me.</span>"</p>
+      <p>Climbers learn a route by watching someone else climb it. But that someone is often taller, shorter or stronger, so the moves don't work for their body.</p>
+      </div>
+    <div class="pains">
+        <div class="pain"><svg id="i1" viewBox="0 0 52 52"></svg><div><b>Which video is my route?</b><span>Beta videos aren't tied to the route, and walls get reset.</span> <i>→ Watch ⇄ Climb</i></div></div>
+        <div class="pain"><svg id="i2" viewBox="0 0 52 52"></svg><div><b>Which move do you mean?</b><span>Feedback is hard to point at one moment in a video.</span> <i>→ Timestamped comments</i></div></div>
+        <div class="pain"><svg id="i3" viewBox="0 0 52 52"></svg><div><b>Am I getting better?</b><span>Sessions blur together with no record of sends.</span> <i>→ Record</i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="band">
+  <div class="wrap">
+    <h2>The loop I built</h2>
+    <p class="intro">Videos and routes used to live in separate tabs. I joined them so one session flows end to end.</p>
+    <div class="loop" aria-label="Three app screens pinned to a climbing wall: Watch, Climb and Record, joined by an orange route that a cartoon climber follows.">
+      <svg id="loopSvg" viewBox="0 0 1000 470" preserveAspectRatio="xMidYMax meet" role="img"></svg>
+    </div>
+
+
+    <section class="chapter">
+      <div class="step">
+        <div class="toon" id="t1"></div>
+        <div>
+          <div class="tag">Watch → Climb</div>
+          <h3>Every video knows its wall</h3>
+          <p>A route chip sits on each short video. One tap opens that route's photo in Go Climbing.</p>
+          <p class="made">I designed the route chip, swipe up for the next video, and swipe right for the climber.</p>
+        </div>
+      </div>
+      <div class="pair">
+        <figure><img src="img/viewer.jpg" alt="Short video with a route chip reading Blue 7518 V3"><figcaption>Short video</figcaption></figure>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h24m-8-8 8 8-8 8" stroke="#D66A25" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <figure><img src="img/route.jpg" alt="Route page for Blue 7518 with its wall photo"><figcaption>Its route on the wall</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="step">
+        <div class="toon" id="t2"></div>
+        <div>
+          <div class="tag">Climb → Watch</div>
+          <h3>Stuck at the wall? Watch it climbed</h3>
+          <p>Watch Community Beta brings back every video of this route, with each climber's height and arm span.</p>
+          <p class="made">Likes, saves and comments stay the same in both places.</p>
+        </div>
+      </div>
+      <div class="pair">
+        <figure><img src="img/route.jpg" alt="Route page with the Watch Community Beta button"><figcaption>Watch Community Beta</figcaption></figure>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h24m-8-8 8 8-8 8" stroke="#D66A25" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <figure><img src="img/beta.jpg" alt="Beta list showing each climber's height and arm span"><figcaption>Beta from similar bodies</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="step">
+        <div class="toon" id="t3"></div>
+        <div>
+          <div class="tag">Climb → Record</div>
+          <h3>Log the send, see the progress</h3>
+          <p>Pick the day, gym and route you sent. The calendar turns sessions into a monthly summary against last month.</p>
+          <p class="made">I designed the climbing log, the month grid and the summary.</p>
+        </div>
+      </div>
+      <div class="pair">
+        <figure><img src="img/log.jpg" alt="Log a climb form with date, gym, route and photo"><figcaption>Log a climb</figcaption></figure>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h24m-8-8 8 8-8 8" stroke="#D66A25" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <figure><img src="img/month.jpg" alt="Monthly summary: 6 climbing days, 5 routes sent, compared with October"><figcaption>This month vs last</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="step">
+        <div class="toon" id="t4"></div>
+        <div>
+          <div class="tag">In between</div>
+          <h3>Talk about the exact move</h3>
+          <p>Comments carry a timestamp that jumps to that second. A climber's page shows only what they choose to share.</p>
+        </div>
+      </div>
+      <div class="duo">
+        <figure class="b"><img src="img/comments.jpg" alt="Comment with a 0:01 timestamp chip"><figcaption>Timestamped comments</figcaption></figure>
+        <figure><img src="img/author.jpg" alt="A climber's public page"><figcaption>A climber's page</figcaption></figure>
+      </div>
+    </section>
+  </div>
+</main>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>How I worked with the team</h2>
+    <div class="cards">
+      <div class="card"><h3>Research together</h3><p>We interviewed climbers together about how they learn routes, then turned what we heard into our design rules.</p></div>
+      <div class="card"><h3>Design in writing</h3><p>I wrote the social API and privacy proposals, so teammates could build before my code was done.</p></div>
+      <div class="card"><h3>Owning a whole feature</h3><p>We split work by feature, not front and back end. I took mine from database to screen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>What I learned</h2>
+    <div class="learn">
+      <div><b>Connections beat features</b><span>Videos and routes were useful alone. Joining them is what made a session feel whole.</span></div>
+      <div><b>Test on a real phone</b><span>Swipe tests passed, yet on a phone swipe right left the app. Now I check on a phone first.</span></div>
+      <div><b>Privacy is interaction</b><span>Who sees your height and failed attempts shapes every screen.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap"><span>Sonia Yin · BetaLab · Fall 2026</span><span>Screens from our working app, demo accounts.</span></div></footer>
+
+<script>
+{
+const P={
+  reach:{n:[4,-38],h:[7,-53],le:[-14,-36],lh:[-21,-54],re:[15,-58],rh:[22,-80],lk:[-11,22],lf:[-7,42],rk:[21,-8],rf:[17,14]},
+  read:{n:[0,-38],h:[1,-53],le:[-13,-22],lh:[-4,-41],re:[13,-20],rh:[15,-3],lk:[-6,22],lf:[-8,44],rk:[6,22],rf:[9,44]},
+  top:{n:[0,-38],h:[0,-53],le:[-15,-53],lh:[-25,-70],re:[15,-53],rh:[25,-70],lk:[-6,22],lf:[-8,44],rk:[6,22],rf:[8,44]},
+  short:{n:[0,-38],h:[0,-53],le:[-13,-54],lh:[-12,-72],re:[13,-54],rh:[12,-72],lk:[-6,22],lf:[-8,44],rk:[6,22],rf:[8,44]},
+  phone:{n:[0,-38],h:[2,-53],le:[-12,-22],lh:[2,-30],re:[12,-22],rh:[6,-32],lk:[-6,22],lf:[-8,44],rk:[6,22],rf:[9,44]}
+};
+const ln=(a,b,c,w)=>`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+function climber(name,x,y,s,shirt,extra){
+  const p=P[name],n=p.n,ls=[n[0]-7,n[1]+5],rs=[n[0]+7,n[1]+5],h=p.h;
+  let g=`<g transform="translate(${x} ${y}) scale(${s})"><g class="bob">`;
+  g+=ln([-5,0],p.lk,'#20384F',10)+ln(p.lk,p.lf,'#20384F',9)+ln([5,0],p.rk,'#20384F',10)+ln(p.rk,p.rf,'#20384F',9);
+  g+=`<ellipse cx="${p.lf[0]}" cy="${p.lf[1]+2}" rx="7" ry="4" fill="#E86A8A"/><ellipse cx="${p.rf[0]}" cy="${p.rf[1]+2}" rx="7" ry="4" fill="#E86A8A"/>`;
+  g+=ln([0,-2],n,shirt,21)+`<rect x="6" y="-8" width="9" height="11" rx="4" fill="#fff" stroke="#f3b8c8"/>`;
+  g+=ln(ls,p.le,shirt,8.5)+ln(p.le,p.lh,'var(--skin)',7)+ln(rs,p.re,shirt,8.5)+ln(p.re,p.rh,'var(--skin)',7);
+  if(extra)g+=extra;
+  g+=`<circle cx="${p.lh[0]}" cy="${p.lh[1]}" r="4.3" fill="#fff"/><circle cx="${p.rh[0]}" cy="${p.rh[1]}" r="4.3" fill="#fff"/>`;
+  // long ponytail that sways
+  g+=`<g class="tail" style="transform-origin:${h[0]-9}px ${h[1]-6}px"><path d="M${h[0]-8} ${h[1]-8} q-14 4 -13 18 q1 12 -5 20 q12 -2 15 -14 q3 -12 3 -24z" fill="#4a2c22"/><circle cx="${h[0]-9}" cy="${h[1]-7}" r="3.2" fill="#E86A8A"/></g>`;
+  g+=`<circle cx="${h[0]}" cy="${h[1]}" r="11.5" fill="var(--skin)"/>`;
+  g+=`<path d="M${h[0]-12} ${h[1]+2} q-1 -15 12 -15 q12 0 12 13 q-6 -7 -12 -7 q-4 5 -12 9z" fill="#4a2c22"/>`;
+  g+=`<ellipse class="eye" cx="${h[0]+4.5}" cy="${h[1]+1.5}" rx="1.5" ry="2" fill="#20384F"/><ellipse class="eye" cx="${h[0]-2}" cy="${h[1]+1.5}" rx="1.5" ry="2" fill="#20384F"/>`;
+  g+=`<circle cx="${h[0]+7.5}" cy="${h[1]+5}" r="2.4" fill="#F49AB0" opacity=".8"/><circle cx="${h[0]-5.5}" cy="${h[1]+5}" r="2.4" fill="#F49AB0" opacity=".8"/>`;
+  g+=`<path d="M${h[0]} ${h[1]+6} q2 2.2 4 0" stroke="#20384F" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+  return g+'</g></g>';
+}
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const hold=(x,y,r,c,rot)=>`<path transform="translate(${x} ${y}) rotate(${rot})" d="M${-r} 0 C${-r} ${-r*.9} ${r*.6} ${-r*1.1} ${r} ${-r*.2} C${r*1.2} ${r*.7} ${-r*.3} ${r*1.1} ${-r} 0Z" fill="${c}"/>`;
+
+// hero: three screens pinned to the wall, joined by the route the climber follows
+{
+  const svg=document.getElementById('loopSvg');
+  let s='<defs><clipPath id="ph"><rect width="150" height="325" rx="18"/></clipPath><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcebfa"/></linearGradient></defs>';
+  s+='<path d="M20 470 L50 20 L950 0 L980 470Z" fill="url(#wg)"/>';
+  seed=21;for(let i=0;i<70;i++)s+=hold(70+rnd()*860,40+rnd()*400,6+rnd()*9,'#c6d1dc',rnd()*360);
+  const st=[{x:90,y:60,img:'viewer.jpg',t:'Watch',r:-4},{x:425,y:30,img:'route.jpg',t:'Climb',r:2},{x:760,y:60,img:'month.jpg',t:'Record',r:4}];
+  s+='<path d="M250 230 C 320 200, 340 150, 420 170" stroke="#D66A25" stroke-width="5" fill="none" stroke-dasharray="2 14" stroke-linecap="round"/>';
+  s+='<path d="M585 170 C 660 150, 690 210, 755 230" stroke="#D66A25" stroke-width="5" fill="none" stroke-dasharray="2 14" stroke-linecap="round"/>';
+  s+='<path d="M420 300 C 360 320, 300 315, 250 290" stroke="#D66A25" stroke-width="3" fill="none" stroke-dasharray="2 10" stroke-linecap="round" opacity=".6"/>';
+  st.forEach(o=>{
+    s+=`<g transform="translate(${o.x} ${o.y}) rotate(${o.r} 75 160)"><rect x="-3" y="-3" width="156" height="331" rx="21" fill="#20384F"/><image href="img/${o.img}" width="150" height="325" preserveAspectRatio="xMidYMin slice" clip-path="url(#ph)"/></g>`;
+    s+=`<text x="${o.x+75}" y="${o.y+372}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="30" fill="#20384F" style="paint-order:stroke;stroke:#fff;stroke-width:6px">${o.t}</text>`;
+  });
+  [[250,230],[420,170],[585,170],[755,230],[250,290],[420,300]].forEach(p=>s+=hold(p[0],p[1],12,'#D66A25',p[0]%80));
+  s+='<path id="trail" d="M270 300 C 330 260, 360 220, 480 215 C 560 212, 610 220, 640 240 C 690 270, 700 300, 730 320" fill="none"/>';
+  s+=`<g class="mover"><g>${climber('reach',0,0,1.25,'#D66A25')}</g><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0.5;0.5;1;1" keyTimes="0;0.4;0.55;0.92;1" calcMode="linear"><mpath href="#trail"/></animateMotion></g>`;
+  svg.innerHTML=s;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){const m=svg.querySelector('.mover');m.querySelector('animateMotion').remove();m.setAttribute('transform','translate(480 215)')}
+}
+
+// chalk puffs on the hero route holds
+{
+  const svg=document.getElementById('loopSvg');let p='';
+  [[250,230],[420,170],[585,170],[755,230]].forEach((h,i)=>{for(let k=0;k<3;k++)p+=`<circle class="puff" cx="${h[0]+(k-1)*9}" cy="${h[1]-8-k*4}" r="${5+k}" fill="#fff" style="animation-delay:${i*.7+k*.15}s"/>`});
+  svg.insertAdjacentHTML('beforeend',p);
+}
+// problem scene: she looks up at a hold too far away; the video shows a taller climber
+{
+  let s='<rect width="500" height="400" fill="var(--bg)"/><path d="M30 400 L60 20 L470 10 L490 400Z" fill="#eaf3fc"/>';
+  seed=31;for(let i=0;i<40;i++)s+=hold(80+rnd()*360,40+rnd()*300,6+rnd()*8,'#cdd7e1',rnd()*360);
+  s+=hold(232,64,16,'#D66A25',20)+hold(150,230,12,'#D66A25',70)+hold(300,268,12,'#D66A25',10);
+  s+='<rect x="-10" y="350" width="520" height="60" rx="14" fill="#F7C6D2"/><rect x="-10" y="350" width="520" height="10" rx="5" fill="#FBDDE5"/><path d="M170 352 v48 M340 352 v48" stroke="#EFAFC0" stroke-width="3"/>';
+  s+='<path d="M232 86 L232 162" stroke="#D66A25" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/>';
+  s+=climber('short',232,286,1.5,'#D66A25');
+  s+='<g transform="translate(330 60)"><circle cx="-40" cy="186" r="6" fill="#fff" stroke="#c9d3dd"/><circle cx="-26" cy="166" r="9" fill="#fff" stroke="#c9d3dd"/><rect x="-14" y="0" width="140" height="156" rx="26" fill="#fff" stroke="#c9d3dd" stroke-width="2"/><rect x="32" y="14" width="48" height="88" rx="9" fill="#20384F"/><rect x="36" y="20" width="40" height="70" rx="4" fill="#E1EFFC"/>';
+  s+='<g transform="translate(56 82) scale(.42)">'+'<line x1="0" y1="-38" x2="0" y2="0" stroke="#285C91" stroke-width="12" stroke-linecap="round"/><line x1="-4" y1="0" x2="-6" y2="44" stroke="#20384F" stroke-width="9" stroke-linecap="round"/><line x1="4" y1="0" x2="6" y2="44" stroke="#20384F" stroke-width="9" stroke-linecap="round"/><line x1="4" y1="-34" x2="16" y2="-120" stroke="var(--skin)" stroke-width="7" stroke-linecap="round"/><circle cx="0" cy="-52" r="11" fill="var(--skin)"/></g>';
+  s+='<text class="q" x="104" y="44" font-family="Archivo,sans-serif" font-weight="800" font-size="34" fill="#E86A8A">?</text><text x="56" y="142" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#5b6f82">how did she do it?</text></g>';
+  document.getElementById('scene').innerHTML=`<svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">${s}</svg>`;
+}
+// pain icons
+{
+  const ic={
+    i1:'<circle cx="26" cy="26" r="24" fill="#FDE3EA"/><rect x="15" y="12" width="15" height="26" rx="3" fill="#20384F"/><path d="M33 30 l6 -9 l6 9z" fill="#D66A25"/><text class="q" x="34" y="20" font-family="Archivo" font-weight="800" font-size="14" fill="#E86A8A">?</text>',
+    i2:'<circle cx="26" cy="26" r="24" fill="#E1EFFC"/><path d="M12 16 h28 a3 3 0 0 1 3 3 v13 a3 3 0 0 1 -3 3 h-16 l-7 6 v-6 h-5 a3 3 0 0 1 -3 -3 v-13 a3 3 0 0 1 3 -3z" fill="#285C91"/><text x="18" y="30" font-family="Inter" font-weight="700" font-size="10" fill="#fff">0:??</text>',
+    i3:'<circle cx="26" cy="26" r="24" fill="#FFF0DD"/><rect x="13" y="14" width="26" height="24" rx="4" fill="#fff" stroke="#D66A25" stroke-width="2.5"/><path d="M13 21 h26" stroke="#D66A25" stroke-width="2.5"/><circle class="q" cx="26" cy="30" r="3.5" fill="#E86A8A"/>'
+  };
+  for(const k in ic){const el=document.getElementById(k);if(el)el.innerHTML=ic[k]}
+}
+// chapter cartoons
+const toon=(id,html)=>{const el=document.getElementById(id);if(el)el.innerHTML=`<svg viewBox="-60 -112 120 120">${html}</svg>`};
+toon('t1',climber('phone',0,-50,1,'#D66A25','<rect x="-3" y="-44" width="13" height="22" rx="3" fill="#20384F"/>'));
+toon('t2',hold(18,-100,9,'#D66A25',20)+climber('reach',-6,-40,1,'#285C91'));
+toon('t3',climber('top',0,-50,1,'#D66A25'));
+toon('t4',climber('read',0,-50,1,'#285C91'));
+}
+</script>
+</body>
+</html>
