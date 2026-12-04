@@ -83,6 +83,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 .scene{background:var(--bg);border-radius:28px;aspect-ratio:5/4;overflow:hidden}
 .scene svg{width:100%;height:100%;display:block}
 .problem p{max-width:62ch}
+.problem .fix{margin-top:14px;color:var(--orange);font-weight:600}
 .big{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(30px,3.6vw,44px);line-height:1.08;letter-spacing:-.02em;margin:10px 0 12px}
 .big span{background:linear-gradient(transparent 62%,var(--hl) 62%)}
 .pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
@@ -95,23 +96,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 .card{transition:transform .25s}
 @media(max-width:820px){.pains{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.bob,.tail,.eye,.puff,.q{animation:none}.puff{opacity:0}}
-
-.challenge-demo{width:100%;max-width:470px;justify-self:end;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px)}
-.challenge-demo [hidden]{display:none}
-.challenge-demo h4{font:600 19px/1.2 Archivo,Inter,sans-serif;margin:0 0 6px}
-.challenge-demo p{font-size:15px;color:var(--soft)}
-.challenge-demo form{margin-top:16px}
-.challenge-demo label{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
-.challenge-demo select,.challenge-demo button{font:600 15px/1.3 Inter,system-ui,sans-serif;border-radius:8px;padding:9px 12px;min-height:44px}
-.challenge-demo select{background:var(--bg);color:var(--ink);border:1px solid var(--soft)}
-.challenge-demo button{cursor:pointer;background:#285C91;color:#fff;border:1px solid transparent}
-.challenge-demo button:focus-visible,.challenge-demo select:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
-.challenge-demo .demo-reset{background:var(--bg);color:var(--ink);border-color:var(--soft)}
-.demo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.challenge-demo [data-route]{color:var(--ink);font-weight:600}
-.challenge-demo [data-calendar]{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
-.challenge-demo [data-feedback]:not(:empty){margin-top:12px}
-@media(max-width:820px){.challenge-demo{justify-self:center}}
 </style>
 </head>
 <body>
@@ -122,7 +106,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
         <h1>BetaLab: beta that fits you</h1>
         <p>A climbing app that connects short beta videos, the real wall and your own progress. I designed how a climber moves between them.</p>
         <div class="meta">
-          <div><b>My role</b>Community, routes and calendar</div>
+          <div><b>My role</b>Community, routes, challenges and calendar</div>
           <div><b>Team</b>3 people</div>
           <div><b>When</b>Fall 2026</div>
         </div>
@@ -138,6 +122,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
       <div class="tag">The problem · from our climber interviews</div>
       <p class="big">"Other people's beta <span>doesn't fit me.</span>"</p>
       <p>Climbers learn a route by watching someone else climb it. But that someone is often taller, shorter or stronger, so the moves don't work for their body.</p>
+      <p class="fix">→ Our answers: beta from similar bodies, and a way to try the move yourself</p>
       </div>
     <div class="pains">
         <div class="pain"><svg id="i1" viewBox="0 0 52 52"></svg><div><b>Which video is my route?</b><span>Beta videos aren't tied to the route, and walls get reset.</span> <i>→ Watch ⇄ Climb</i></div></div>
@@ -151,7 +136,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 <main class="band">
   <div class="wrap">
     <h2>The loop I built</h2>
-    <p class="intro">Find beta that fits your body, take it to the wall, then record what you climbed. I connected these steps so each one gives you a way into the next.</p>
+    <p class="intro">Videos, routes and logs used to live apart. I joined them, then added ways to pick, try and log a climb.</p>
     <div class="loop" aria-label="Three app screens pinned to a climbing wall: Watch, Climb and Record, joined by an orange route that a cartoon climber follows.">
       <svg id="loopSvg" viewBox="0 0 1000 470" preserveAspectRatio="xMidYMax meet" role="img"></svg>
     </div>
@@ -162,9 +147,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
         <div class="toon" id="t1"></div>
         <div>
           <div class="tag">Watch → Climb</div>
-          <h3>Find beta that fits, then take it to the wall</h3>
-          <p>The search starts with the climber's body. Community can sort by Closest to my profile using height and arm span, while gym and grade filters keep the videos relevant to the climb.</p>
-          <p class="made">A route chip on each video takes that discovery to the wall. One tap opens the route photo in Go Climbing. Swipe up to keep watching or right to visit the climber.</p>
+          <h3>Every video knows its wall</h3>
+          <p>A route chip sits on each short video. One tap opens that route's photo in Go Climbing.</p>
+          <p class="made">I designed the route chip, swipe up for the next video, and swipe right for the climber.</p>
         </div>
       </div>
       <div class="pair">
@@ -179,31 +164,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
         <div class="toon" id="t2"></div>
         <div>
           <div class="tag">Climb → Watch</div>
-          <h3>Find your wall, then find a way up</h3>
-          <p>At the gym, the Wall guide starts with a photo of the wall and opens the routes on it. Bookmarked routes brings back the climbs saved with Want to Try, with a Marked routes filter inside the gallery.</p>
-          <p class="made">From a route, Watch Community Beta opens its shared beta videos with each climber's height and arm span. Likes, saves and comments follow the video between views.</p>
-        </div>
-      </div>
-      <div class="pair">
-        <figure><img src="img/route.jpg" alt="Route page with the Watch Community Beta button"><figcaption>Watch Community Beta</figcaption></figure>
-        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h24m-8-8 8 8-8 8" stroke="#D66A25" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <figure><img src="img/beta.jpg" alt="Beta list showing each climber's height and arm span"><figcaption>Beta from similar bodies</figcaption></figure>
-      </div>
-    </section>
-
-    <section class="chapter">
-      <div class="step">
-        <div class="toon" id="t4"></div>
-        <div>
-          <div class="tag">Watch ⇄ Climb</div>
-          <h3>Talk about the exact move</h3>
-          <p>When a move needs more explanation, a timestamped comment jumps straight to that second. Swipe right from the video to learn more about the climber.</p>
-          <p class="made">Their public page shows public videos. If they share their Library, it also shows the liked videos, saved videos and skeletons available to the viewer.</p>
+          <h3>Stuck at the wall? Watch it climbed</h3>
+          <p>Watch Community Beta brings back every video of this route, with each climber's height and arm span.</p>
+          <p>Sort by <b>Closest to my profile</b> and the climbers nearest your height and arm span come first.</p>
+          <p class="made">I built the sort. Likes, saves and comments stay the same in both places.</p>
         </div>
       </div>
       <div class="duo">
-        <figure class="b"><img src="img/comments.jpg" alt="Comment with a 0:01 timestamp chip"><figcaption>Timestamped comments</figcaption></figure>
-        <figure><img src="img/author.jpg" alt="A climber's public page"><figcaption>A climber's page</figcaption></figure>
+        <figure><img src="img/beta.jpg" alt="Beta list showing each climber's height and arm span"><figcaption>Height and arm span on each video</figcaption></figure>
+        <figure><img src="img/sort.jpg" alt="Community sort sheet with Newest, Closest to my profile and Most liked"><figcaption>Closest to my profile</figcaption></figure>
       </div>
     </section>
 
@@ -211,38 +180,33 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
       <div class="step">
         <div class="toon" id="t5"></div>
         <div>
-          <div class="tag">Climb</div>
-          <h3>Choose the next climb, then follow through</h3>
-          <p>Once a climber is at the gym, Route Challenge gives them a route to try. The draw uses their selected gym and grade. On supported phones, they can enable motion access and shake to draw.</p>
-          <p class="made">I kept one challenge active at a time. Its route page leads to beta, and Complete challenge logs the send in the calendar before unlocking the next draw.</p>
+          <div class="tag">Go Climbing → Challenge</div>
+          <h3>Draw a route, finish it, unlock the next</h3>
+          <p>One tap draws a route from the gym, in the grade you filter. Log it as complete and the next one unlocks. On a phone you can shake to draw.</p>
+          <p class="made">I built it end to end: a new table, API routes and the card. If motion access is refused, Draw a route still works.</p>
         </div>
       </div>
-      <div class="challenge-demo" id="challenge-demo" aria-labelledby="challenge-demo-title">
-        <h4 id="challenge-demo-title">Try Route Challenge</h4>
-        <p>Portfolio demo with a small set of routes from Gym B. Entries stay in this preview.</p>
-        <form data-draw hidden>
-          <label for="challenge-grade">Grade</label>
-          <select id="challenge-grade">
-            <option value="">All grades</option>
-            <option>V2</option>
-            <option>V3</option>
-            <option>V8</option>
-          </select>
-          <div class="demo-actions"><button type="submit">Draw a route</button></div>
-        </form>
-        <div data-active hidden>
-          <h4 data-panel-title tabindex="-1">Your challenge</h4>
-          <p data-route></p>
-          <p data-route-note hidden>After you send the route, mark it complete to log the climb.</p>
-          <div class="demo-actions">
-            <button type="button" data-open>View challenge route</button>
-            <button type="button" data-complete hidden>Complete challenge</button>
-          </div>
+      <div class="pair">
+        <figure><img src="img/challenge.jpg" alt="Route Challenge card with a Draw a route button"><figcaption>Draw a route</figcaption></figure>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h24m-8-8 8 8-8 8" stroke="#D66A25" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <figure><img src="img/challenge-active.jpg" alt="Route page with an Active challenge card and a Complete challenge button"><figcaption>Complete it on the route</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <div class="step">
+        <div class="toon" id="t6"></div>
+        <div>
+          <div class="tag">Route → Play</div>
+          <h3>Try the move on the wall photo</h3>
+          <p>Try this climb turns a route photo into a puzzle. Pick a limb, tap a hold, and the climber's body follows within joint limits.</p>
+          <p class="made">Built by a teammate. It is game physics for thinking through moves, not safety advice.</p>
         </div>
-        <p data-feedback role="status"></p>
-        <p data-calendar hidden></p>
-        <div class="demo-actions" data-reset-actions hidden><button type="button" class="demo-reset" data-reset>Reset demo</button></div>
-        <noscript><p>Enable JavaScript to try the route draw.</p></noscript>
+      </div>
+      <div class="pair">
+        <figure><img src="img/play-entry.jpg" alt="Route page with a Try this climb button"><figcaption>Try this climb</figcaption></figure>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h24m-8-8 8 8-8 8" stroke="#D66A25" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <figure><img src="img/play.jpg" alt="Playground: a climber on the wall photo with limb buttons, moves, undo and reset"><figcaption>Find your way up</figcaption></figure>
       </div>
     </section>
 
@@ -252,8 +216,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
         <div>
           <div class="tag">Climb → Record</div>
           <h3>Log the send, see the progress</h3>
-          <p>A completed challenge goes straight into the calendar. For other sends, climbers can log the day, gym and route themselves. Both paths feed the monthly summary, where they can compare this month with last month.</p>
-          <p class="made">I designed the climbing log, month grid and summary to give each send a place in the climber's longer-term progress.</p>
+          <p>Pick the day, gym and route you sent. The calendar turns sessions into a monthly summary against last month.</p>
+          <p class="made">I designed the climbing log, the month grid and the summary.</p>
         </div>
       </div>
       <div class="pair">
@@ -263,10 +227,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
       </div>
     </section>
 
+    <section class="chapter">
+      <div class="step">
+        <div class="toon" id="t4"></div>
+        <div>
+          <div class="tag">In between</div>
+          <h3>Talk about the exact move</h3>
+          <p>Comments carry a timestamp that jumps to that second. A climber's page shows only what they choose to share.</p>
+        </div>
+      </div>
+      <div class="duo">
+        <figure class="b"><img src="img/comments.jpg" alt="Comment with a 0:01 timestamp chip"><figcaption>Timestamped comments</figcaption></figure>
+        <figure><img src="img/author.jpg" alt="A climber's public page"><figcaption>A climber's page</figcaption></figure>
+      </div>
+    </section>
   </div>
 </main>
-
-
 
 <section class="band alt">
   <div class="wrap">
@@ -274,7 +250,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
     <div class="cards">
       <div class="card"><h3>Research together</h3><p>We interviewed climbers together about how they learn routes, then turned what we heard into our design rules.</p></div>
       <div class="card"><h3>Design in writing</h3><p>I wrote the social API and privacy proposals, so teammates could build before my code was done.</p></div>
-      <div class="card"><h3>Owning a whole feature</h3><p>We split work by feature, not front and back end. I took mine from database to screen.</p></div>
+      <div class="card"><h3>Owning a whole feature</h3><p>We split work by feature, not front and back end. I took the social features and Challenge from database to screen.</p></div>
     </div>
   </div>
 </section>
@@ -284,7 +260,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
     <h2>What I learned</h2>
     <div class="learn">
       <div><b>Connections beat features</b><span>Videos and routes were useful alone. Joining them is what made a session feel whole.</span></div>
-      <div><b>Test on a real phone</b><span>Swipe tests passed, yet on a phone swipe right left the app. Now I check on a phone first.</span></div>
+      <div><b>Test on a real phone</b><span>Swipe tests passed, yet on a phone swipe right left the app. Shake-to-draw needs motion permission on iPhone, so I check on a phone first.</span></div>
       <div><b>Privacy is interaction</b><span>Who sees your height and failed attempts shapes every screen.</span></div>
     </div>
   </div>
@@ -378,84 +354,8 @@ toon('t1',climber('phone',0,-50,1,'#D66A25','<rect x="-3" y="-44" width="13" hei
 toon('t2',hold(18,-100,9,'#D66A25',20)+climber('reach',-6,-40,1,'#285C91'));
 toon('t3',climber('top',0,-50,1,'#D66A25'));
 toon('t4',climber('read',0,-50,1,'#285C91'));
-toon('t5',hold(18,-100,9,'#D66A25',20)+climber('reach',-6,-40,1,'#D66A25'));
-}
-
-{
-  const demo = document.querySelector('#challenge-demo');
-  const draw = demo.querySelector('[data-draw]');
-  const grade = demo.querySelector('#challenge-grade');
-  const active = demo.querySelector('[data-active]');
-  const title = demo.querySelector('[data-panel-title]');
-  const route = demo.querySelector('[data-route]');
-  const routeNote = demo.querySelector('[data-route-note]');
-  const open = demo.querySelector('[data-open]');
-  const complete = demo.querySelector('[data-complete]');
-  const calendar = demo.querySelector('[data-calendar]');
-  const feedback = demo.querySelector('[data-feedback]');
-  const resetActions = demo.querySelector('[data-reset-actions]');
-  const routes = [
-    { name: 'Blue · 7770', grade: 'V2' },
-    { name: 'Pink · 7770', grade: 'V3' },
-    { name: 'Orange · 7770', grade: 'V8' },
-  ];
-  const completed = new Set();
-  let current;
-
-  draw.addEventListener('submit', event => {
-    event.preventDefault();
-    const matches = routes.filter(item => !completed.has(item) && (!grade.value || item.grade === grade.value));
-    if (!matches.length) {
-      feedback.textContent = 'No new routes at this grade. Try another grade or reset the demo.';
-      return;
-    }
-    current = matches[Math.floor(Math.random() * matches.length)];
-    route.textContent = `${current.name} · ${current.grade} · Gym B`;
-    title.textContent = 'Your challenge';
-    feedback.textContent = '';
-    draw.hidden = true;
-    active.hidden = false;
-    routeNote.hidden = true;
-    open.hidden = false;
-    complete.hidden = true;
-    title.focus();
-  });
-
-  open.addEventListener('click', () => {
-    title.textContent = 'Active challenge';
-    routeNote.hidden = false;
-    open.hidden = true;
-    complete.hidden = false;
-    complete.focus();
-  });
-
-  complete.addEventListener('click', () => {
-    if (!current) return;
-    completed.add(current);
-    calendar.textContent = 'Demo calendar · ' + [...completed].map(item => `${item.name} (${item.grade})`).join(', ');
-    calendar.hidden = false;
-    feedback.textContent = 'Challenge complete. Added to your demo calendar.';
-    current = null;
-    active.hidden = true;
-    draw.hidden = false;
-    resetActions.hidden = false;
-    grade.focus();
-  });
-
-  demo.querySelector('[data-reset]').addEventListener('click', () => {
-    completed.clear();
-    current = null;
-    active.hidden = true;
-    draw.hidden = false;
-    draw.reset();
-    calendar.textContent = '';
-    calendar.hidden = true;
-    resetActions.hidden = true;
-    feedback.textContent = 'Demo reset.';
-    grade.focus();
-  });
-
-  draw.hidden = false;
+toon('t5','<rect x="-52" y="-100" width="22" height="22" rx="5" fill="#fff" stroke="#20384F" stroke-width="2" transform="rotate(-12 -41 -89)"/><circle cx="-46" cy="-95" r="2.2" fill="#D66A25"/><circle cx="-36" cy="-83" r="2.2" fill="#20384F"/><circle cx="-41" cy="-89" r="2.2" fill="#20384F"/>'+climber('read',6,-50,1,'#D66A25'));
+toon('t6','<line x1="40" y1="-66" x2="40" y2="-100" stroke="#20384F" stroke-width="3" stroke-linecap="round"/><path d="M40 -100 l18 6 l-18 6z" fill="#D66A25"/>'+climber('short',-6,-46,.95,'#285C91'));
 }
 </script>
 </body>
