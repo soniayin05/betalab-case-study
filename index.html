@@ -96,9 +96,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 @media(max-width:820px){.pains{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.bob,.tail,.eye,.puff,.q{animation:none}.puff{opacity:0}}
 
-.interaction-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:24px}
-.interaction-copy p+p{margin-top:12px}
-.challenge-demo{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px)}
+.challenge-demo{width:100%;max-width:470px;justify-self:end;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,28px)}
 .challenge-demo [hidden]{display:none}
 .challenge-demo h4{font:600 19px/1.2 Archivo,Inter,sans-serif;margin:0 0 6px}
 .challenge-demo p{font-size:15px;color:var(--soft)}
@@ -113,8 +111,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 .challenge-demo [data-route]{color:var(--ink);font-weight:600}
 .challenge-demo [data-calendar]{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
 .challenge-demo [data-feedback]:not(:empty){margin-top:12px}
-.interaction-cards .card:hover{transform:none}
-@media(max-width:820px){.interaction-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.challenge-demo{justify-self:center}}
 </style>
 </head>
 <body>
@@ -154,7 +151,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 <main class="band">
   <div class="wrap">
     <h2>The loop I built</h2>
-    <p class="intro">Videos and routes used to live in separate tabs. I joined them so one session flows end to end.</p>
+    <p class="intro">Find beta that fits your body, take it to the wall, then record what you climbed. I connected these steps so each one gives you a way into the next.</p>
     <div class="loop" aria-label="Three app screens pinned to a climbing wall: Watch, Climb and Record, joined by an orange route that a cartoon climber follows.">
       <svg id="loopSvg" viewBox="0 0 1000 470" preserveAspectRatio="xMidYMax meet" role="img"></svg>
     </div>
@@ -165,9 +162,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
         <div class="toon" id="t1"></div>
         <div>
           <div class="tag">Watch → Climb</div>
-          <h3>Every video knows its wall</h3>
-          <p>A route chip sits on each short video. One tap opens that route's photo in Go Climbing.</p>
-          <p class="made">I designed the route chip, swipe up for the next video, and swipe right for the climber.</p>
+          <h3>Find beta that fits, then take it to the wall</h3>
+          <p>The search starts with the climber's body. Community can sort by Closest to my profile using height and arm span, while gym and grade filters keep the videos relevant to the climb.</p>
+          <p class="made">A route chip on each video takes that discovery to the wall. One tap opens the route photo in Go Climbing. Swipe up to keep watching or right to visit the climber.</p>
         </div>
       </div>
       <div class="pair">
@@ -182,9 +179,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
         <div class="toon" id="t2"></div>
         <div>
           <div class="tag">Climb → Watch</div>
-          <h3>Stuck at the wall? Watch it climbed</h3>
-          <p>Watch Community Beta brings back every video of this route, with each climber's height and arm span.</p>
-          <p class="made">Likes, saves and comments stay the same in both places.</p>
+          <h3>Find your wall, then find a way up</h3>
+          <p>At the gym, the Wall guide starts with a photo of the wall and opens the routes on it. Bookmarked routes brings back the climbs saved with Want to Try, with a Marked routes filter inside the gallery.</p>
+          <p class="made">From a route, Watch Community Beta opens its shared beta videos with each climber's height and arm span. Likes, saves and comments follow the video between views.</p>
         </div>
       </div>
       <div class="pair">
@@ -196,28 +193,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 
     <section class="chapter">
       <div class="step">
-        <div class="toon" id="t3"></div>
-        <div>
-          <div class="tag">Climb → Record</div>
-          <h3>Log the send, see the progress</h3>
-          <p>Pick the day, gym and route you sent. The calendar turns sessions into a monthly summary against last month.</p>
-          <p class="made">I designed the climbing log, the month grid and the summary.</p>
-        </div>
-      </div>
-      <div class="pair">
-        <figure><img src="img/log.jpg" alt="Log a climb form with date, gym, route and photo"><figcaption>Log a climb</figcaption></figure>
-        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h24m-8-8 8 8-8 8" stroke="#D66A25" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <figure><img src="img/month.jpg" alt="Monthly summary: 6 climbing days, 5 routes sent, compared with October"><figcaption>This month vs last</figcaption></figure>
-      </div>
-    </section>
-
-    <section class="chapter">
-      <div class="step">
         <div class="toon" id="t4"></div>
         <div>
-          <div class="tag">In between</div>
+          <div class="tag">Watch ⇄ Climb</div>
           <h3>Talk about the exact move</h3>
-          <p>Comments carry a timestamp that jumps to that second. A climber's page shows only what they choose to share.</p>
+          <p>When a move needs more explanation, a timestamped comment jumps straight to that second. Swipe right from the video to learn more about the climber.</p>
+          <p class="made">Their public page shows public videos. If they share their Library, it also shows the liked videos, saved videos and skeletons available to the viewer.</p>
         </div>
       </div>
       <div class="duo">
@@ -225,19 +206,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
         <figure><img src="img/author.jpg" alt="A climber's public page"><figcaption>A climber's page</figcaption></figure>
       </div>
     </section>
-  </div>
-</main>
 
-
-<section class="band alt" id="new-interactions" aria-labelledby="interaction-title">
-  <div class="wrap">
-    <h2 id="interaction-title">New interactions</h2>
-    <div class="interaction-grid">
-      <div class="interaction-copy">
-        <div class="tag">Go Climbing → Calendar</div>
-        <h3>Pick a grade, draw a route</h3>
-        <p>I added Route Challenge to the gym gallery for days when you want the app to pick your next climb. Choose a grade or leave it open, then tap Draw a route. On supported phones, you can also enable motion access and shake to draw.</p>
-        <p>One challenge stays active until you finish it. It opens the route page, where you can find beta before trying the climb. Tap Complete challenge after the send to log it in your calendar and unlock the next draw.</p>
+    <section class="chapter">
+      <div class="step">
+        <div class="toon" id="t5"></div>
+        <div>
+          <div class="tag">Climb</div>
+          <h3>Choose the next climb, then follow through</h3>
+          <p>Once a climber is at the gym, Route Challenge gives them a route to try. The draw uses their selected gym and grade. On supported phones, they can enable motion access and shake to draw.</p>
+          <p class="made">I kept one challenge active at a time. Its route page leads to beta, and Complete challenge logs the send in the calendar before unlocking the next draw.</p>
+        </div>
       </div>
       <div class="challenge-demo" id="challenge-demo" aria-labelledby="challenge-demo-title">
         <h4 id="challenge-demo-title">Try Route Challenge</h4>
@@ -266,25 +244,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
         <div class="demo-actions" data-reset-actions hidden><button type="button" class="demo-reset" data-reset>Reset demo</button></div>
         <noscript><p>Enable JavaScript to try the route draw.</p></noscript>
       </div>
-    </div>
-    <div class="cards interaction-cards">
-      <div class="card">
-        <h3>Find beta for your reach</h3>
-        <p>I added a Sort and filter panel to Community. Choose a gym and grade, then sort by newest, most liked or closest to your profile. The last option compares height and arm span so you can start with climbers who have a reach like yours.</p>
-      </div>
-      <div class="card">
-        <h3>Start with the wall</h3>
-        <p>The Wall guide lets you pick a wall from a gym photo and see the routes on it. I also added a Marked routes filter so you can find your Want to Try routes when you get to the gym.</p>
-      </div>
-      <div class="card">
-        <h3>See what a climber shares</h3>
-        <p>A public climber's page shows their public videos. When they share their Library, you can also see the liked videos, saved videos and skeletons they make available to you.</p>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="band">
+    <section class="chapter">
+      <div class="step">
+        <div class="toon" id="t3"></div>
+        <div>
+          <div class="tag">Climb → Record</div>
+          <h3>Log the send, see the progress</h3>
+          <p>A completed challenge goes straight into the calendar. For other sends, climbers can log the day, gym and route themselves. Both paths feed the monthly summary, where they can compare this month with last month.</p>
+          <p class="made">I designed the climbing log, month grid and summary to give each send a place in the climber's longer-term progress.</p>
+        </div>
+      </div>
+      <div class="pair">
+        <figure><img src="img/log.jpg" alt="Log a climb form with date, gym, route and photo"><figcaption>Log a climb</figcaption></figure>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 22h24m-8-8 8 8-8 8" stroke="#D66A25" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <figure><img src="img/month.jpg" alt="Monthly summary: 6 climbing days, 5 routes sent, compared with October"><figcaption>This month vs last</figcaption></figure>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+
+
+<section class="band alt">
   <div class="wrap">
     <h2>How I worked with the team</h2>
     <div class="cards">
@@ -295,7 +279,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
   </div>
 </section>
 
-<section class="band alt">
+<section class="band">
   <div class="wrap">
     <h2>What I learned</h2>
     <div class="learn">
@@ -394,6 +378,7 @@ toon('t1',climber('phone',0,-50,1,'#D66A25','<rect x="-3" y="-44" width="13" hei
 toon('t2',hold(18,-100,9,'#D66A25',20)+climber('reach',-6,-40,1,'#285C91'));
 toon('t3',climber('top',0,-50,1,'#D66A25'));
 toon('t4',climber('read',0,-50,1,'#285C91'));
+toon('t5',hold(18,-100,9,'#D66A25',20)+climber('reach',-6,-40,1,'#D66A25'));
 }
 
 {
